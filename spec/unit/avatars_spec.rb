@@ -64,7 +64,8 @@ describe Boxr::Client do
           pic_content_type: 'image/png'
         },
         process_body: false,
-        content_type: 'multipart/form-data'
+        content_type: 'multipart/form-data',
+        before_retry: instance_of(Proc)
       )
     end
 
@@ -75,7 +76,8 @@ describe Boxr::Client do
         "#{Boxr::Client::USERS_URI}/12345/avatar",
         { pic: pic_file },
         process_body: false,
-        content_type: 'multipart/form-data'
+        content_type: 'multipart/form-data',
+        before_retry: instance_of(Proc)
       )
     end
 
